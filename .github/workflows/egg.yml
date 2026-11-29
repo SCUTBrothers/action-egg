@@ -1,13 +1,18 @@
 on: push
 
 jobs:
-  job1:
+  npm-build:
     runs-on: ubuntu-latest
     steps:
-    - run: pwd
-    - run: ls
-  job2:
-    runs-on: windows-latest
-    steps:
-    - run: node --version
-      
+    - uses: actions/checkout@v6
+
+    - uses: actions/setup-node@v6
+      with:
+        node-version-file: .node-version
+        package-manager-cache: false
+    - name: 安装指定版本的 npm
+      run: |
+          npm install -g npm@12.2.3
+          npm --version
+    - run: npm ci
+    - run: npm run build
